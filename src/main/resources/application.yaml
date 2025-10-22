@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: meeting-room-booking-service
+
+  # 1. Database Connection Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/meeting_room_booking_service
+    username: booking_app_admin_user
+    password: strike1720
+
+  # 2. Flyway Configuration
+  flyway:
+    enabled: true # This is on by default, but it's good to be explicit.
+    # Flyway will automatically find and run your migrations from
+    # 'src/main/resources/db/migration'
+
+  # 3. JPA and Hibernate Configuration
+  jpa:
+    # This is the most critical part:
+    # We turn OFF Hibernate's automatic schema management.
+    # Flyway is now 100% in control.
+    hibernate:
+      ddl-auto: none
+
+    # This tells Hibernate how to speak the "PostgreSQL" dialect of SQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+    # Optional: This is nice for debugging in development.
+    # It shows you the actual SQL queries that JPA generates.
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true # Makes the SQL logs easier to read
+
+logging:
+  level:
+    # Set the root level to INFO to avoid overwhelming noise
+    root: INFO
+
+    # Set your application's specific package to DEBUG
+    io.github.braza501.meetingroombookingservice: DEBUG
+
+    # Set Spring Web to DEBUG to see request mappings and headers
+    org.springframework.web: DEBUG
+
+    # Set Spring Security to DEBUG to trace the filter chain
+    org.springframework.security: DEBUG
+
+    # This is the "magic" logger for debugging:
+    # It logs the bound parameter values for your SQL queries.
+    org.hibernate.type.descriptor.sql: TRACE
+
+
