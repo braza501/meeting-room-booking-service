@@ -20,7 +20,7 @@ spring:
     # We turn OFF Hibernate's automatic schema management.
     # Flyway is now 100% in control.
     hibernate:
-      ddl-auto: none
+      ddl-auto: create-drop
 
     # This tells Hibernate how to speak the "PostgreSQL" dialect of SQL
     database-platform: org.hibernate.dialect.PostgreSQLDialect
