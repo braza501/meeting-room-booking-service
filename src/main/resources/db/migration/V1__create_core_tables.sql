@@ -19,14 +19,10 @@ CREATE TABLE users (
                        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                        created_by VARCHAR(255) NOT NULL,
                        updated_by VARCHAR(255) NOT NULL,
-                       deleted_at TIMESTAMPTZ DEFAULT NULL,
+                       deleted BOOLEAN DEFAULT FALSE,
 
                        CONSTRAINT uk_users_email UNIQUE (email)
 );
-
-CREATE INDEX idx_users_not_deleted
-    ON users (deleted_at)
-    WHERE deleted_at IS NULL;
 
 -- ----------------------------------------------------------------------
 -- MEETING_ROOMS TABLE
@@ -42,7 +38,7 @@ CREATE TABLE meeting_rooms (
                                updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                                created_by BIGINT NOT NULL,
                                updated_by BIGINT NOT NULL,
-                               deleted_at TIMESTAMPTZ DEFAULT NULL,
+                               deleted BOOLEAN DEFAULT FALSE,
 
                                CONSTRAINT uk_meeting_rooms_name UNIQUE (name),
                                CONSTRAINT fk_meeting_rooms_created_by
@@ -50,10 +46,6 @@ CREATE TABLE meeting_rooms (
                                CONSTRAINT fk_meeting_rooms_updated_by
                                    FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE RESTRICT
 );
-
-CREATE INDEX idx_meeting_rooms_not_deleted
-    ON meeting_rooms (deleted_at)
-    WHERE deleted_at IS NULL;
 
 -- ----------------------------------------------------------------------
 -- BOOKINGS TABLE
@@ -70,7 +62,7 @@ CREATE TABLE bookings (
                           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                           created_by BIGINT NOT NULL,
                           updated_by BIGINT NOT NULL,
-                          deleted_at TIMESTAMPTZ DEFAULT NULL,
+                          deleted BOOLEAN DEFAULT FALSE,
 
                           CONSTRAINT fk_bookings_user
                               FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE RESTRICT,
@@ -87,11 +79,3 @@ CREATE TABLE bookings (
 -- ----------------------------------------------------------------------
 CREATE INDEX idx_bookings_user_id ON bookings (user_id);
 CREATE INDEX idx_bookings_room_id ON bookings (room_id);
-
-CREATE INDEX idx_bookings_not_deleted
-    ON bookings (deleted_at)
-    WHERE deleted_at IS NULL;
-
-CREATE INDEX idx_bookings_room_time
-    ON bookings (room_id, start_time, end_time)
-    WHERE deleted_at IS NULL;
